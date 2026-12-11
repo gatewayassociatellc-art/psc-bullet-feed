@@ -1,0 +1,33 @@
+{
+ "fetchedOn": "2026-12-11",
+ "source": "https://www.upsc.gov.in/active-examinations/",
+ "notices": [
+  {
+   "post": "Combined Defence Services Examination (I), 2027",
+   "catNo": "04/2027",
+   "dept": "IMA, INA, AFA & OTA (Ministry of Defence)",
+   "lastDate": "2026-12-22",
+   "published": "2026-12-02",
+   "url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf",
+   "qual": "degree"
+  },
+  {
+   "post": "National Defence Academy and Naval Academy Examination (I), 2027",
+   "catNo": "03/2027",
+   "dept": "NDA & Indian Naval Academy (Ministry of Defence)",
+   "lastDate": "2026-12-22",
+   "published": "2026-12-02",
+   "url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf",
+   "qual": "plus2"
+  },
+  {
+   "post": "CISF AC(EXE) LDCE-2027",
+   "catNo": "CISF AC(EXE) LDCE-2027",
+   "dept": "Central Industrial Security Force (Ministry of Home Affairs)",
+   "lastDate": "2026-12-15",
+   "published": "2026-11-25",
+   "url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf",
+   "qual": "degree"
+  }
+ ]
+}

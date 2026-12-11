@@ -1,0 +1,45 @@
+name: Update UPSC feed
+
+on:
+  schedule:
+    - cron: '50 */3 * * *'   # every 3 hours, 20 min after the PSC feed
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: feed-push
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scrape upsc.gov.in
+        run: python3 upsc_feed_scraper.py upsc_feed.new.json
+      - name: Commit if notices changed
+        run: |
+          python3 - <<'PY'
+          import json
+          new = json.load(open('upsc_feed.new.json'))
+          try:
+              old = json.load(open('upsc_feed.json'))
+          except FileNotFoundError:
+              old = {}
+          if new.get('notices') == old.get('notices'):
+              print('no change')
+          else:
+              json.dump(new, open('upsc_feed.json', 'w'), ensure_ascii=False, indent=1)
+              print('updated')
+          PY
+          rm upsc_feed.new.json
+          git add upsc_feed.json
+          if ! git diff --cached --quiet; then
+            git config user.name "psc-feed-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update UPSC feed $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
