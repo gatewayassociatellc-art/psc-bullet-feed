@@ -1,0 +1,39 @@
+name: Update PSC feed
+
+on:
+  schedule:
+    - cron: '30 */3 * * *'   # every 3 hours
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scrape keralapsc.gov.in
+        run: python3 psc_feed_scraper.py feed.new.json
+      - name: Commit if notices changed
+        run: |
+          python3 - <<'PY'
+          import json
+          new = json.load(open('feed.new.json'))
+          try:
+              old = json.load(open('feed.json'))
+          except FileNotFoundError:
+              old = {}
+          if new.get('notices') == old.get('notices'):
+              print('no change')
+          else:
+              json.dump(new, open('feed.json', 'w'), ensure_ascii=False, indent=1)
+              print('updated')
+          PY
+          rm feed.new.json
+          if ! git diff --quiet; then
+            git config user.name "psc-feed-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Update feed $(date -u +%F)"
+            git push
+          fi
